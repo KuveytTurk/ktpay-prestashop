@@ -104,8 +104,9 @@ class KTVPos
             }
 
             curl_setopt($ch, CURLOPT_POSTFIELDS, $params['data']); // add POST fields
-            curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
+            curl_setopt($ch, CURLOPT_SSL_OPTIONS, CURLSSLOPT_NATIVE_CA);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
             curl_setopt($ch, CURLOPT_TIMEOUT, 30); // times out after 4s
             curl_setopt($ch, CURLOPT_POST, 1); // set POST method
             
